@@ -1,30 +1,29 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-export default function Layout({ children }) {
+function Layout({ children }) {
+  const navigate = useNavigate();
+
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      {/* Sidebar */}
-      <div className="w-64 bg-gradient-to-b from-indigo-700 to-purple-700 text-white p-6">
-        <h1 className="text-2xl font-bold mb-8">EduAnalytics</h1>
+    <div className="flex min-h-screen">
 
-        <nav className="space-y-4">
-          <Link to="/teacher-dashboard" className="block hover:text-gray-300">
-            Dashboard
-          </Link>
-          <Link to="/students" className="block hover:text-gray-300">
-            Students
-          </Link>
-          <Link to="/reports" className="block hover:text-gray-300">
-            Reports
-          </Link>
-          <Link to="/settings" className="block hover:text-gray-300">
-            Settings
-          </Link>
-        </nav>
+      <div className="w-64 bg-indigo-700 text-white p-6">
+        <h2 className="text-2xl font-bold mb-10">EduAnalytics</h2>
+
+        <ul className="space-y-4">
+          <li onClick={() => navigate("/teacher-dashboard")} className="cursor-pointer">Dashboard</li>
+          <li onClick={() => navigate("/students")} className="cursor-pointer">Students</li>
+          <li onClick={() => navigate("/reports")} className="cursor-pointer">Reports</li>
+          <li onClick={() => navigate("/settings")} className="cursor-pointer">Settings</li>
+          <li onClick={() => navigate("/")} className="cursor-pointer text-red-300 mt-10">Logout</li>
+        </ul>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 p-8">{children}</div>
+      <div className="flex-1 p-10 bg-gray-100">
+        {children}
+      </div>
+
     </div>
   );
 }
+
+export default Layout;

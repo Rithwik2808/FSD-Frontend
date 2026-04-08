@@ -1,35 +1,36 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { students } from "../data";
+import { useNavigate } from "react-router-dom";
 
 function StudentLogin() {
-  const navigate = useNavigate();
   const [name, setName] = useState("");
+  const navigate = useNavigate();
 
-  const handleLogin = () => {
-    // Find student from data.js
-    const foundStudent = students.find(
-      (s) =>
-        s.name.trim().toLowerCase() ===
-        name.trim().toLowerCase()
-    );
+  const handleLogin = async () => {
+    try {
+      const res = await fetch("http://localhost:8080/api/students");
+      const data = await res.json();
 
-    if (foundStudent) {
-      // Save logged-in student in localStorage
-      localStorage.setItem(
-        "loggedInStudent",
-        JSON.stringify(foundStudent)
+      const student = data.find(
+        (s) => s.name.toLowerCase() === name.toLowerCase()
       );
 
-      navigate("/student-dashboard");
-    } else {
-      alert("Student not found");
+      if (student) {
+        localStorage.setItem("loggedInStudent", JSON.stringify(student));
+        navigate("/student-dashboard");
+      } else {
+        alert("Student not found");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error connecting to backend");
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-green-600">
+
       <div className="bg-white p-8 rounded-xl shadow-xl w-96">
+
         <h2 className="text-2xl font-bold mb-6 text-center">
           Student Login
         </h2>
@@ -48,6 +49,7 @@ function StudentLogin() {
         >
           Login
         </button>
+
       </div>
     </div>
   );

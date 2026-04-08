@@ -1,4 +1,3 @@
-import { students } from "../data";
 import StudentLayout from "../Components/StudentLayout";
 import {
   BarChart,
@@ -13,42 +12,46 @@ export default function StudentDashboard() {
 
   const storedStudent = localStorage.getItem("loggedInStudent");
 
-if (!storedStudent) {
-  return (
-    <div className="p-10 text-red-600 font-bold">
-      No student logged in. Please login again.
-    </div>
-  );
-}
+  if (!storedStudent) {
+    return (
+      <div className="p-10 text-red-600 font-bold">
+        No student logged in. Please login again.
+      </div>
+    );
+  }
 
-const loggedStudent = JSON.parse(storedStudent);
+  const loggedStudent = JSON.parse(storedStudent);
+
+  // 🔥 TEMP MARKS (since backend doesn’t send marks yet)
+  const marks = [
+    { subject: "Math", score: loggedStudent.average },
+    { subject: "Science", score: loggedStudent.average - 5 },
+    { subject: "English", score: loggedStudent.average - 10 },
+    { subject: "History", score: loggedStudent.average - 15 },
+  ];
 
   const calculateAverage = () => {
-    const total = loggedStudent.marks.reduce(
-      (sum, m) => sum + m.score,
-      0
-    );
-    return (total / loggedStudent.marks.length).toFixed(2);
+    const total = marks.reduce((sum, m) => sum + m.score, 0);
+    return (total / marks.length).toFixed(2);
   };
 
-  const weakSubjects = loggedStudent.marks.filter(
-    (m) => m.score < 50
-  );
+  const weakSubjects = marks.filter((m) => m.score < 50);
 
   return (
     <StudentLayout>
 
+      {/* 🔥 Header */}
       <h1 className="text-3xl font-bold mb-8 text-gray-800">
         Welcome, {loggedStudent.name}
       </h1>
 
-      {/* Stats Cards */}
+      {/* 🔥 Stats Cards */}
       <div className="grid grid-cols-3 gap-6 mb-10">
 
         <div className="bg-white p-6 rounded-xl shadow-md">
           <h3 className="text-gray-500">Class</h3>
           <p className="text-xl font-bold text-green-600">
-            {loggedStudent.class}
+            {loggedStudent.studentClass}
           </p>
         </div>
 
@@ -62,20 +65,20 @@ const loggedStudent = JSON.parse(storedStudent);
         <div className="bg-white p-6 rounded-xl shadow-md">
           <h3 className="text-gray-500">Total Subjects</h3>
           <p className="text-xl font-bold text-purple-600">
-            {loggedStudent.marks.length}
+            {marks.length}
           </p>
         </div>
 
       </div>
 
-      {/* Chart */}
+      {/* 🔥 Chart */}
       <div className="bg-white p-6 rounded-xl shadow-md mb-10">
         <h2 className="text-xl font-semibold mb-4">
           Performance Overview
         </h2>
 
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={loggedStudent.marks}>
+          <BarChart data={marks}>
             <XAxis dataKey="subject" />
             <YAxis />
             <Tooltip />
@@ -84,7 +87,7 @@ const loggedStudent = JSON.parse(storedStudent);
         </ResponsiveContainer>
       </div>
 
-      {/* Weak Subjects */}
+      {/* 🔥 Weak Subjects */}
       <div className="bg-white p-6 rounded-xl shadow-md">
         <h2 className="text-xl font-semibold mb-4">
           Areas for Improvement
